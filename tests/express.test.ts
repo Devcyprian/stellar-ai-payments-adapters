@@ -89,3 +89,18 @@ describe('HTTP_PAYMENT_REQUIRED', () => {
     expect(HTTP_PAYMENT_REQUIRED).toBe(402);
   });
 });
+
+describe('validatePaymentMemo', () => {
+  it('accepts undefined memo', () => {
+    const { validatePaymentMemo } = require('../src/express');
+    expect(validatePaymentMemo(undefined)).toBe(true);
+  });
+  it('accepts short memo', () => {
+    const { validatePaymentMemo } = require('../src/express');
+    expect(validatePaymentMemo('hello')).toBe(true);
+  });
+  it('rejects memo over 28 bytes', () => {
+    const { validatePaymentMemo } = require('../src/express');
+    expect(validatePaymentMemo('a'.repeat(29))).toBe(false);
+  });
+});
