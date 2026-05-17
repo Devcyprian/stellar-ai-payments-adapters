@@ -24,3 +24,14 @@ describe('Claude adapter', () => {
     expect(result.content).toContain('Unknown tool');
   });
 });
+
+describe('isStellarClaudeTool', () => {
+  it('returns true for known tools', () => {
+    const { isStellarClaudeTool } = require('../src/claude');
+    expect(isStellarClaudeTool('stellar_send_payment')).toBe(true);
+  });
+  it('returns false for unknown', () => {
+    const { isStellarClaudeTool } = require('../src/claude');
+    expect(isStellarClaudeTool('bad')).toBe(false);
+  });
+});
