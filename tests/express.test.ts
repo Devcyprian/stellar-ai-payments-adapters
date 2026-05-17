@@ -82,3 +82,10 @@ describe('decodeProof', () => {
     expect(decodeProof(encoded)).toEqual(proof);
   });
 });
+
+describe('HTTP_PAYMENT_REQUIRED', () => {
+  it('equals 402', () => {
+    const { HTTP_PAYMENT_REQUIRED } = require('../src/express');
+    expect(HTTP_PAYMENT_REQUIRED).toBe(402);
+  });
+});
