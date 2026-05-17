@@ -97,3 +97,6 @@ export async function dispatchToolCall(
 export function isStellarTool(name: string): boolean {
   return stellarTools.some((t) => t.function.name === name);
 }
+
+/** Number of available Stellar tools for OpenAI. */
+export const STELLAR_TOOL_COUNT = stellarTools.length;
