@@ -76,3 +76,5 @@ export function attachPaymentContext(
 export function decodeProof<T = unknown>(proofHeader: string): T {
   return JSON.parse(Buffer.from(proofHeader, 'base64').toString('utf8')) as T;
 }
+
+export const HTTP_PAYMENT_REQUIRED = 402;
