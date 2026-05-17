@@ -73,3 +73,12 @@ describe('attachPaymentContext', () => {
     expect(next).toHaveBeenCalled();
   });
 });
+
+describe('decodeProof', () => {
+  it('decodes base64 JSON proof', () => {
+    const { decodeProof } = require('../src/express');
+    const proof = { txHash: 'abc', ledger: 1 };
+    const encoded = Buffer.from(JSON.stringify(proof)).toString('base64');
+    expect(decodeProof(encoded)).toEqual(proof);
+  });
+});
