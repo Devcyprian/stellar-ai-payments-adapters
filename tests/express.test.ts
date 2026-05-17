@@ -61,3 +61,15 @@ describe('Express paymentGate middleware', () => {
     expect(decoded.destination).toBe('GDEST');
   });
 });
+
+describe('attachPaymentContext', () => {
+  it('attaches context to request', async () => {
+    const { attachPaymentContext } = require('../src/express');
+    const req = { headers: {} } as unknown as import('express').Request & { paymentContext?: Record<string, unknown> };
+    const res = {} as import('express').Response;
+    const next = jest.fn();
+    await attachPaymentContext(async () => ({ agentId: 'abc' }))(req, res, next);
+    expect(req.paymentContext).toEqual({ agentId: 'abc' });
+    expect(next).toHaveBeenCalled();
+  });
+});
