@@ -69,3 +69,9 @@ app.get('/api/premium', paymentGate({
   verifyProof: async (proof) => verifyOnChain(proof),
 }), handler);
 ```
+
+## Security
+
+- Validate payment proofs on-chain before granting access
+- Never log raw proof headers
+- Use HTTPS for all payment-gated endpoints
