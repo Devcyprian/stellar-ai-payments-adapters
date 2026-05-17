@@ -79,3 +79,8 @@ export async function dispatchClaudeToolUse(
     return { type: 'tool_result', tool_use_id: toolUseId, content: `Error: ${(err as Error).message}` };
   }
 }
+
+/** Check if a tool name is a known Stellar Claude tool. */
+export function isStellarClaudeTool(name: string): boolean {
+  return stellarTools.some((t) => t.name === name);
+}
