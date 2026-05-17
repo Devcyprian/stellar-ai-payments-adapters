@@ -23,7 +23,7 @@ export const stellarSendPaymentTool: OpenAITool = {
   type: 'function',
   function: {
     name: 'stellar_send_payment',
-    description: 'Send XLM or a Stellar asset to a destination account.',
+    description: 'Send XLM or any Stellar asset to a destination account. Supports memo and custom assets.',
     parameters: {
       type: 'object',
       properties: {
