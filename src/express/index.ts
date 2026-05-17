@@ -71,3 +71,8 @@ export function attachPaymentContext(
 }
 
 // Future: add rate-limiting middleware per payment destination
+
+/** Decode a base64 payment proof header to JSON. */
+export function decodeProof<T = unknown>(proofHeader: string): T {
+  return JSON.parse(Buffer.from(proofHeader, 'base64').toString('utf8')) as T;
+}
