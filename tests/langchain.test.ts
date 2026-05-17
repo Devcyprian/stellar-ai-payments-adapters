@@ -34,3 +34,13 @@ describe('STELLAR_TOOL_NAMES', () => {
     expect(STELLAR_TOOL_NAMES).toContain('stellar_get_balance');
   });
 });
+
+describe('safeExecutor', () => {
+  it('catches thrown errors and returns failure', async () => {
+    const { safeExecutor } = require('../src/langchain');
+    const executor = safeExecutor(async () => { throw new Error('network down'); });
+    const result = await executor({ destination: 'GDEST', amount: '1' });
+    expect(result.success).toBe(false);
+    expect(result.error).toContain('network down');
+  });
+});
