@@ -44,3 +44,16 @@ describe('safeExecutor', () => {
     expect(result.error).toContain('network down');
   });
 });
+
+describe('validateToolInput', () => {
+  it('passes when all required fields present', () => {
+    const { validateToolInput } = require('../src/langchain');
+    expect(validateToolInput({ destination: 'G', amount: '1' }, ['destination', 'amount']).valid).toBe(true);
+  });
+  it('fails when field missing', () => {
+    const { validateToolInput } = require('../src/langchain');
+    const r = validateToolInput({ destination: 'G' }, ['destination', 'amount']);
+    expect(r.valid).toBe(false);
+    expect(r.missing).toContain('amount');
+  });
+});
