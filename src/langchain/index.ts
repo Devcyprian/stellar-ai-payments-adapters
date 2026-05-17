@@ -107,3 +107,11 @@ export function validateToolInput(
   const missing = required.filter((k) => !(k in input));
   return { valid: missing.length === 0, missing };
 }
+
+/** Create a tool that times out after a given number of milliseconds. */
+export function withTimeout<T>(fn: () => Promise<T>, ms: number): Promise<T> {
+  return Promise.race([
+    fn(),
+    new Promise<T>((_, reject) => setTimeout(() => reject(new Error(`Timeout after ${ms}ms`)), ms)),
+  ]);
+}
