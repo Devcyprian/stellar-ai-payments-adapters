@@ -78,3 +78,9 @@ export function decodeProof<T = unknown>(proofHeader: string): T {
 }
 
 export const HTTP_PAYMENT_REQUIRED = 402;
+
+/** Validate memo length in payment details (max 28 bytes). */
+export function validatePaymentMemo(memo: string | undefined): boolean {
+  if (!memo) return true;
+  return Buffer.byteLength(memo, 'utf8') <= 28;
+}
