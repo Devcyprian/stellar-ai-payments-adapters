@@ -84,3 +84,6 @@ export async function dispatchClaudeToolUse(
 export function isStellarClaudeTool(name: string): boolean {
   return stellarTools.some((t) => t.name === name);
 }
+
+/** Number of available Stellar tools for Claude. */
+export const STELLAR_CLAUDE_TOOL_COUNT = stellarTools.length;
