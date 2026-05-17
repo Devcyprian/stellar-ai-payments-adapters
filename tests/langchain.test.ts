@@ -57,3 +57,15 @@ describe('validateToolInput', () => {
     expect(r.missing).toContain('amount');
   });
 });
+
+describe('withTimeout', () => {
+  it('resolves when fn completes in time', async () => {
+    const { withTimeout } = require('../src/langchain');
+    const result = await withTimeout(async () => 'ok', 1000);
+    expect(result).toBe('ok');
+  });
+  it('rejects on timeout', async () => {
+    const { withTimeout } = require('../src/langchain');
+    await expect(withTimeout(() => new Promise((r) => setTimeout(r, 500)), 10)).rejects.toThrow('Timeout');
+  });
+});
