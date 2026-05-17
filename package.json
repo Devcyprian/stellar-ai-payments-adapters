@@ -18,7 +18,11 @@
     "langchain",
     "openai",
     "claude",
-    "ai-payments"
+    "ai-payments",
+    "x402",
+    "soroban",
+    "micropayments",
+    "blockchain"
   ],
   "author": "Devcyprian",
   "license": "MIT",
