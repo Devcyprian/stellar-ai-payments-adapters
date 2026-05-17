@@ -26,3 +26,11 @@ describe('LangChain adapter', () => {
     expect(result).toContain('42.5000000');
   });
 });
+
+describe('STELLAR_TOOL_NAMES', () => {
+  it('contains expected tool names', () => {
+    const { STELLAR_TOOL_NAMES } = require('../src/langchain');
+    expect(STELLAR_TOOL_NAMES).toContain('stellar_send_payment');
+    expect(STELLAR_TOOL_NAMES).toContain('stellar_get_balance');
+  });
+});
