@@ -75,3 +75,7 @@ app.get('/api/premium', paymentGate({
 - Validate payment proofs on-chain before granting access
 - Never log raw proof headers
 - Use HTTPS for all payment-gated endpoints
+
+## Versioning
+
+This package follows [Semantic Versioning](https://semver.org/).
