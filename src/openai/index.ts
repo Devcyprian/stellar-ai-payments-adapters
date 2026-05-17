@@ -92,3 +92,8 @@ export async function dispatchToolCall(
     return { tool_call_id: toolCallId, role: 'tool', content: `Error: ${(err as Error).message}` };
   }
 }
+
+/** Check if a function name is a known Stellar tool. */
+export function isStellarTool(name: string): boolean {
+  return stellarTools.some((t) => t.function.name === name);
+}
