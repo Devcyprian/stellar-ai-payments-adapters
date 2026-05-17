@@ -98,3 +98,12 @@ export function safeExecutor(executor: PaymentExecutor): PaymentExecutor {
     }
   };
 }
+
+/** Validate that a tool input has required fields. */
+export function validateToolInput(
+  input: Record<string, unknown>,
+  required: string[]
+): { valid: boolean; missing: string[] } {
+  const missing = required.filter((k) => !(k in input));
+  return { valid: missing.length === 0, missing };
+}
