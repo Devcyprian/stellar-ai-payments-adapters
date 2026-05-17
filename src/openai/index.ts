@@ -32,7 +32,7 @@ export const stellarSendPaymentTool: OpenAITool = {
         asset: {
           type: 'string',
           description: 'Asset identifier: "XLM" or "CODE:ISSUER"',
-          enum: ['XLM'],
+          enum: ['XLM', 'USDC', 'EURC'],
         },
         memo: { type: 'string', description: 'Optional text memo (max 28 bytes)' },
       },
