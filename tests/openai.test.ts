@@ -32,3 +32,15 @@ describe('OpenAI adapter', () => {
     expect(result.content).toContain('network error');
   });
 });
+
+describe('isStellarTool', () => {
+  it('returns true for known tools', () => {
+    const { isStellarTool } = require('../src/openai');
+    expect(isStellarTool('stellar_send_payment')).toBe(true);
+    expect(isStellarTool('stellar_get_balance')).toBe(true);
+  });
+  it('returns false for unknown tools', () => {
+    const { isStellarTool } = require('../src/openai');
+    expect(isStellarTool('unknown_tool')).toBe(false);
+  });
+});
