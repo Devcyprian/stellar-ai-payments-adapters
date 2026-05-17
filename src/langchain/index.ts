@@ -84,3 +84,6 @@ export function createBalanceCheckTool(
     },
   };
 }
+
+/** All Stellar tool names for LangChain. */
+export const STELLAR_TOOL_NAMES = ['stellar_send_payment', 'stellar_get_balance'] as const;
