@@ -87,3 +87,14 @@ export function createBalanceCheckTool(
 
 /** All Stellar tool names for LangChain. */
 export const STELLAR_TOOL_NAMES = ['stellar_send_payment', 'stellar_get_balance'] as const;
+
+/** Wrap a payment executor with error handling that returns a string. */
+export function safeExecutor(executor: PaymentExecutor): PaymentExecutor {
+  return async (input) => {
+    try {
+      return await executor(input);
+    } catch (err) {
+      return { success: false, error: (err as Error).message };
+    }
+  };
+}
