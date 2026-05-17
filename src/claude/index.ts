@@ -18,7 +18,7 @@ export interface ClaudeTool {
 /** Claude tool definition for sending a Stellar payment. */
 export const stellarSendPaymentTool: ClaudeTool = {
   name: 'stellar_send_payment',
-  description: 'Send XLM or a Stellar asset to a destination account on the Stellar network.',
+  description: 'Send XLM or any Stellar asset to a destination account. Supports memo and custom assets.',
   input_schema: {
     type: 'object',
     properties: {
