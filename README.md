@@ -79,3 +79,7 @@ app.get('/api/premium', paymentGate({
 ## Versioning
 
 This package follows [Semantic Versioning](https://semver.org/).
+
+## License
+
+MIT © Devcyprian
