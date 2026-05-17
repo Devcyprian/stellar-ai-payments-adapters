@@ -1,3 +1,5 @@
+![CI](https://github.com/Devcyprian/stellar-ai-payments-adapters/actions/workflows/ci.yml/badge.svg)
+
 # @stellar-ai-payments/adapters
 
 Adapters for LangChain, OpenAI function calling, Claude tool use, and Express middleware.
